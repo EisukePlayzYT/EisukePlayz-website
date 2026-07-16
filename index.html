@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EisukePlayz - Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Smooth pure CSS starry background with very low opacity */
+        .space-bg {
+            background-color: #0b0b0d;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: spaceMove 100s linear infinite;
+        }
+        
+        @keyframes spaceMove {
+            from { background-position: 0 0, 40px 60px, 130px 270px; }
+            to { background-position: 550px 1100px, 390px 760px, 630px 520px; }
+        }
+
+        .nebula-glow {
+            position: fixed;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="space-bg text-zinc-200 font-sans min-h-screen flex flex-col justify-between antialiased relative">
+
+    <div class="nebula-glow"></div>
+
+    <!-- Navigation Header Bar -->
+    <header class="bg-black/40 backdrop-blur-md border-b border-zinc-800/60 sticky top-0 z-50 shadow-lg shadow-black/20">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Left Logo -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                <i class="fas fa-user-astronaut text-zinc-400 text-sm"></i>
+                <span class="text-sm font-black tracking-widest text-white uppercase">EisukePlayz</span>
+            </div>
+            
+            <!-- Center Tabs -->
+            <nav class="flex items-center gap-1 bg-zinc-900/60 border border-zinc-800 p-1 rounded-full text-xs font-semibold">
+                <button id="tab-home" onclick="showPage('home')" class="px-4 py-1.5 rounded-full text-white bg-zinc-800 transition">Home</button>
+                <button id="tab-explore" onclick="showPage('explore')" class="px-4 py-1.5 rounded-full text-zinc-400 hover:text-white transition">Explore</button>
+                <button id="tab-about" onclick="showPage('about')" class="px-4 py-1.5 rounded-full text-zinc-400 hover:text-white transition">About</button>
+                <button id="tab-contact" onclick="showPage('contact')" class="px-4 py-1.5 rounded-full text-zinc-400 hover:text-white transition">Contact</button>
+            </nav>
+
+            <!-- Right Notification Alert Icon -->
+            <button class="text-zinc-400 hover:text-white relative p-1 transition cursor-pointer">
+                <i class="far fa-bell text-sm"></i>
+                <span class="absolute top-1 right-1 w-1.5 h-1.5 bg-white rounded-full"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= PAGE 1: HOME ================= -->
+    <section id="page-home" class="max-w-4xl mx-auto px-6 py-20 text-center z-10 relative">
+        <h1 class="text-5xl font-black text-white tracking-tight mb-4">Welcome to EisukePlayz Hub</h1>
+        <p class="text-zinc-400 text-lg max-w-xl mx-auto font-light leading-relaxed mb-8">
+            The official central terminal for all my custom content layout setups, optimization mods, and high-performance texture packs.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="showPage('explore')" class="w-full sm:w-auto bg-white hover:bg-zinc-200 text-black font-extrabold py-3.5 px-8 rounded-full text-sm tracking-wide uppercase transition shadow-lg cursor-pointer">
+                Explore Files <i class="fas fa-arrow-right ml-2 text-xs"></i>
+            </button>
+            <a href="https://discord.gg/nkSZxbzbKZ" target="_blank" class="w-full sm:w-auto bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white font-extrabold py-3.5 px-8 rounded-full text-sm tracking-wide uppercase transition shadow-lg flex items-center justify-center gap-2">
+                <i class="fab fa-discord text-base"></i> Join Community Discord
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= PAGE 2: EXPLORE (GRID SYSTEM) ================= -->
+    <section id="page-explore" class="max-w-6xl mx-auto px-6 py-12 flex-grow w-full z-10 relative hidden">
+        <div class="mb-10">
+            <h2 class="text-3xl font-black text-white tracking-tight">Explore EisukePlayz Resources</h2>
+            <p class="text-zinc-500 text-xs mt-1 font-medium uppercase tracking-wider">Browse texture packs and curated downloads</p>
+        </div>
+
+        <!-- Clean single column/focused grid layout for your main pack -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <!-- Eisuke 10k Texture Pack Card -->
+            <div class="bg-zinc-900/40 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl border border-zinc-800/50 hover:border-zinc-700/80 transition flex flex-col justify-between group">
+                <div>
+                    <div class="relative overflow-hidden">
+                        <img src="10k-pack-banner.png" alt="Eisuke 10k Texture Pack" class="w-full h-56 object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-black/60 text-zinc-400 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border border-zinc-800">4K / 10K Detail</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">Eisuke 10k Texture Pack</h3>
+                        <p class="text-zinc-400 text-sm font-light">Experience stunning levels of high-fidelity details, custom tools, and optimized performance textures built for the community.</p>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <!-- REPLACE 'YOUR_DIRECT_DOWNLOAD_LINK' WITH your zipped texture pack link when ready -->
+                    <button onclick="openUnlockModal('Eisuke 10k Texture Pack', 'Eisuke-10k-Texture-Pack.zip')" class="w-full bg-white hover:bg-zinc-200 text-black font-extrabold py-3 px-4 rounded-xl transition text-xs tracking-wider uppercase cursor-pointer">
+                        Download Resource
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Side layout empty block styling to balance grid visuals if needed, or leaves wide focus space -->
+        </div>
+
+        <!-- Dedicated Discord Grid Section -->
+        <div class="bg-zinc-900/40 backdrop-blur-md border border-zinc-800/60 rounded-3xl p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="w-full md:w-1/2 space-y-4">
+                <span class="bg-zinc-800 border border-zinc-700 text-zinc-400 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Community Server</span>
+                <h2 class="text-4xl font-black text-white tracking-tight">Join the Discord</h2>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed">
+                    Stay connected with updates, new releases, and community discussions inside EisukePlayz's Galaxy. Connect with other players and creators instantly.
+                </p>
+                <a href="https://discord.gg/nkSZxbzbKZ" target="_blank" class="inline-flex bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl text-xs uppercase tracking-wider transition-all duration-200">
+                    Connect Discord <i class="fab fa-discord ml-2 text-sm"></i>
+                </a>
+            </div>
+
+            <!-- Integrated Discord Banner Image -->
+            <div class="w-full md:w-1/2 overflow-hidden rounded-2xl border border-zinc-800 shadow-2xl group">
+                <a href="https://discord.gg/nkSZxbzbKZ" target="_blank">
+                    <img src="discord-banner.png" alt="Join Our Discord" class="w-full h-auto object-cover group-hover:scale-102 transition duration-300">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PAGE 3: ABOUT ================= -->
+    <section id="page-about" class="max-w-4xl mx-auto px-6 py-16 flex-grow w-full z-10 relative hidden">
+        <div class="bg-zinc-900/40 backdrop-blur-md border border-zinc-800/60 rounded-3xl p-8 md:p-12 shadow-xl flex flex-col md:flex-row gap-8 items-center">
+            <div class="w-full md:w-1/2">
+                <img src="https://via.placeholder.com/400x250/18181b/71717a?text=EisukePlayz" alt="About Image" class="rounded-2xl border border-zinc-800 shadow-lg">
+            </div>
+            <div class="w-full md:w-1/2 space-y-4">
+                <h2 class="text-3xl font-black text-white tracking-tight">About EisukePlayz</h2>
+                <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                    This is the official content file distribution platform for EisukePlayz. Everything hosted here is designed for optimal processing speeds and minimal downloading interference.
+                </p>
+                <p class="text-zinc-400 text-sm leading-relaxed font-light">
+                    Instead of messy links scattered across videos, everything is archived securely in one simple dynamic layout dashboard interface.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PAGE 4: CONTACT ================= -->
+    <section id="page-contact" class="max-w-4xl mx-auto px-6 py-16 flex-grow w-full z-10 relative hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Contact Info -->
+            <div class="bg-zinc-900/40 backdrop-blur-md border border-zinc-800/60 rounded-3xl p-8 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h3 class="text-2xl font-black text-white tracking-tight mb-4">Get In Touch</h3>
+                    <p class="text-zinc-400 text-sm font-light leading-relaxed mb-6">
+                        Have questions about a texture pack installation or want to propose a business collaboration request? Send an inquiry message below.
+                    </p>
+                    <div class="space-y-3 text-xs text-zinc-400 font-medium mb-6">
+                        <p><i class="fas fa-envelope mr-2 text-white"></i> support@eisukeplayz.example.com</p>
+                    </div>
+                </div>
+                
+                <!-- Discord Quick Banner inside Contact -->
+                <a href="https://discord.gg/nkSZxbzbKZ" target="_blank" class="w-full bg-zinc-950 border border-zinc-800 hover:border-zinc-700 p-4 rounded-xl flex items-center justify-between group transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fab fa-discord text-indigo-400 text-xl"></i>
+                        <div class="text-left">
+                            <p class="text-xs font-bold text-white">Join our Discord Guild</p>
+                            <p class="text-[10px] text-zinc-500">Get assistance instantly</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-external-link-alt text-zinc-600 text-xs group-hover:text-zinc-400 transition"></i>
+                </a>
+            </div>
+            
+            <!-- Contact Form -->
+            <form onsubmit="event.preventDefault(); alert('Message sent successfully!');" class="bg-zinc-900/40 backdrop-blur-md border border-zinc-800/60 rounded-3xl p-8 shadow-xl space-y-4">
+                <div>
+                    <input type="text" placeholder="Your Name" required class="w-full bg-zinc-950 border border-zinc-800 text-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-zinc-700 transition">
+                </div>
+                <div>
+                    <input type="email" placeholder="Your Email" required class="w-full bg-zinc-950 border border-zinc-800 text-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-zinc-700 transition">
+                </div>
+                <div>
+                    <textarea placeholder="Your Message" rows="4" required class="w-full bg-zinc-950 border border-zinc-800 text-zinc-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-zinc-700 transition resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-white hover:bg-zinc-200 text-black font-extrabold py-3 px-4 rounded-xl text-xs uppercase tracking-wider cursor-pointer transition">
+                    Submit Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- The Lock System Modal -->
+    <div id="unlockModal" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 hidden backdrop-blur-sm z-50">
+        <div class="bg-zinc-900/95 border border-zinc-800 max-w-md w-full rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="closeUnlockModal()" class="absolute top-4 right-4 text-zinc-500 hover:text-white text-xl cursor-pointer z-10">&times;</button>
+            
+            <div class="flex flex-col items-center mb-4">
+                <div class="w-12 h-12 rounded-full bg-zinc-800 border border-zinc-700 overflow-hidden flex items-center justify-center mb-2">
+                    <i class="fas fa-user-astronaut text-zinc-400 text-lg"></i>
+                </div>
+                <span class="text-xs text-zinc-400 font-semibold tracking-wide">EisukePlayz</span>
+            </div>
+
+            <h2 id="modalItemName" class="text-xl font-bold text-center text-white tracking-tight mb-1">Resource Name</h2>
+            <p class="text-center text-zinc-500 font-medium text-xs mb-4">Complete steps to unlock file access</p>
+
+            <!-- Visual Content Locker Images Layout -->
+            <div class="space-y-4">
+                <!-- YouTube Gated Step Image Link -->
+                <div class="overflow-hidden rounded-xl border border-zinc-800/80 hover:border-red-600/50 transition duration-200 shadow-md">
+                    <a href="https://www.youtube.com/@EisukePlayz" target="_blank" onclick="completeStep(1)">
+                        <img src="youtube-banner.png" alt="Subscribe on YouTube" class="w-full h-auto cursor-pointer object-cover hover:scale-[1.01] transition duration-200">
+                    </a>
+                </div>
+
+                <!-- Discord Gated Step Image Link -->
+                <div class="overflow-hidden rounded-xl border border-zinc-800/80 hover:border-indigo-600/50 transition duration-200 shadow-md">
+                    <a href="https://discord.gg/nkSZxbzbKZ" target="_blank" onclick="completeStep(2)">
+                        <img src="discord-banner.png" alt="Join Discord Server" class="w-full h-auto cursor-pointer object-cover hover:scale-[1.01] transition duration-200">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Progress Metrics Tracker -->
+            <div class="mt-6">
+                <div class="flex justify-between text-[11px] font-bold mb-1.5">
+                    <span class="text-zinc-500 uppercase tracking-wider">Unlock Progress</span>
+                    <span id="progressText" class="text-emerald-500">0/2 Completed</span>
+                </div>
+                <div class="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                    <div id="progressBar" class="bg-emerald-500 h-full w-0 transition-all duration-350"></div>
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <a id="finalDownloadBtn" href="#" target="_blank" class="block text-center w-full bg-zinc-800 text-zinc-500 font-bold py-3 px-4 rounded-xl cursor-not-allowed transition pointer-events-none text-xs tracking-wider uppercase">
+                    <i class="fas fa-lock mr-2 text-xs"></i> Complete Steps to Unlock
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black/40 border-t border-zinc-900 text-center py-5 text-zinc-600 text-xs font-medium z-10 relative">
+        &copy; 2026 EisukePlayz. All rights reserved.
+    </footer>
+
+    <!-- Single Page Switcher & Locker Controller JavaScript -->
+    <script>
+        function showPage(pageId) {
+            document.getElementById('page-home').classList.add('hidden');
+            document.getElementById('page-explore').classList.add('hidden');
+            document.getElementById('page-about').classList.add('hidden');
+            document.getElementById('page-contact').classList.add('hidden');
+            
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+
+            const tabs = ['home', 'explore', 'about', 'contact'];
+            tabs.forEach(tab => {
+                const element = document.getElementById(`tab-${tab}`);
+                if (tab === pageId) {
+                    element.className = "px-4 py-1.5 rounded-full text-white bg-zinc-800 transition";
+                } else {
+                    element.className = "px-4 py-1.5 rounded-full text-zinc-400 hover:text-white transition";
+                }
+            });
+        }
+
+        let step1Done = false;
+        let step2Done = false;
+        let activeDownloadUrl = "";
+
+        function openUnlockModal(itemName, downloadUrl) {
+            document.getElementById('modalItemName').innerText = itemName;
+            activeDownloadUrl = downloadUrl;
+            step1Done = false;
+            step2Done = false;
+            updateUIProgress();
+            document.getElementById('unlockModal').classList.remove('hidden');
+        }
+
+        function closeUnlockModal() {
+            document.getElementById('unlockModal').classList.add('hidden');
+        }
+
+        function completeStep(stepNumber) {
+            setTimeout(() => {
+                if (stepNumber === 1) step1Done = true;
+                if (stepNumber === 2) step2Done = true;
+                updateUIProgress();
+            }, 1200);
+        }
+
+        function updateUIProgress() {
+            let completed = 0;
+            if (step1Done) completed++;
+            if (step2Done) completed++;
+
+            document.getElementById('progressText').innerText = `${completed}/2 Completed`;
+            document.getElementById('progressBar').style.width = `${(completed / 2) * 100}%`;
+
+            const btn = document.getElementById('finalDownloadBtn');
+            if (completed === 2) {
+                btn.href = activeDownloadUrl;
+                btn.className = "block text-center w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 px-4 rounded-xl transition cursor-pointer text-xs tracking-wider uppercase shadow-md shadow-emerald-950/20";
+                btn.style.pointerEvents = "auto";
+                btn.innerHTML = '<i class="fas fa-lock-open mr-2 text-xs"></i> Download Ready';
+            } else {
+                btn.href = "#";
+                btn.className = "block text-center w-full bg-zinc-800 text-zinc-500 font-bold py-3 px-4 rounded-xl cursor-not-allowed transition pointer-events-none text-xs tracking-wider uppercase";
+                btn.style.pointerEvents = "none";
+                btn.innerHTML = '<i class="fas fa-lock mr-2 text-xs"></i> Complete Steps to Unlock';
+            }
+        }
+    </script>
+</body>
+</html>
